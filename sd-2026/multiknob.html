@@ -1,0 +1,244 @@
+---
+layout: projekt
+title: Datenblatt MultiKnob
+subtitle: Der Drehregler im Projekt 2026
+modul: Screendesign
+semester: Wintersemester 2026/27
+hero: ../assets/images/projekt-2026-hero.webp
+permalink: /sd-2026/multiknob/
+# Gehört zur Projektaufgabe _projekte/sd-2026.html. Liegt bewusst außerhalb von _projekte,
+# damit der JSON-Generator keinen eigenen Projekteintrag daraus macht.
+# Quelle: MultiKnob-Repo (drea_esp), docs/PROTOCOL.md, Stand Firmware-Commit 3e3ee49.
+---
+
+<section class="section">
+  <div class="container">
+    <div class="content is-medium">
+      <p>Der MultiKnob ist ein Drehregler aus dem Mox Lab der TH Köln. In ihm steckt ein Motor, der den Regler nicht nur misst, sondern auch bewegt: Er kann einrasten, an einer Grenze stoppen oder sich von selbst drehen. Ein Ring aus Sensoren erkennt, mit wie vielen Fingern man ihn greift.</p>
+      <p>Dieses Datenblatt beschreibt, was der Regler heute kann und wo seine Grenzen liegen, so weit Sie das für die Gestaltung brauchen. Programmieren müssen Sie nichts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Auf einen Blick</h2>
+      <table class="table">
+        <tbody>
+          <tr>
+            <th style="width: 30%;">Drehen</th>
+            <td>Endlos in beide Richtungen, fein aufgelöst. Oder zwischen zwei Anschlägen.</td>
+          </tr>
+          <tr>
+            <th>Fühlen</th>
+            <td>Ein Motor erzeugt Rastungen, Anschläge und kurze Impulse und kann den Regler selbst an eine Stelle drehen.</td>
+          </tr>
+          <tr>
+            <th>Greifen</th>
+            <td>Ein Sensorring am Regler erkennt 0 bis 5 Finger (und »mehr als 5«) und wo sie liegen.</td>
+          </tr>
+          <tr>
+            <th>Drücken</th>
+            <td>Der ganze Regler lässt sich nach unten drücken wie eine Taste: gedrückt oder nicht gedrückt.</td>
+          </tr>
+          <tr>
+            <th>Belegung</th>
+            <td>Für jede Fingerzahl lässt sich ein eigenes Verhalten festlegen.</td>
+          </tr>
+          <tr>
+            <th>Licht, Anzeige, Ton</th>
+            <td>Heute keine. Der Regler zeigt nicht, was er gerade kann.</td>
+          </tr>
+          <tr>
+            <th>Maße</th>
+            <td>ermitteln Sie selbst im Workshop am 04.12. (siehe unten)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Was der Regler erkennt</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Eingabe</th>
+            <th>Was der Regler meldet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Drehung</strong></td>
+            <td>Wie weit und in welche Richtung gedreht wird, auch über viele Umdrehungen hinweg. Ist er auf Rastungen eingestellt, meldet er auch, auf welcher Rastung er steht.</td>
+          </tr>
+          <tr>
+            <td><strong>Fingerzahl</strong></td>
+            <td>Wie viele Berührungen der Sensorring gerade erkennt: 0, 1, 2, 3, 4, 5 oder mehr als 5. Gezählt wird jede Berührung, auch ein Daumen oder der Handballen.</td>
+          </tr>
+          <tr>
+            <td><strong>Fingerposition</strong></td>
+            <td>Wo jede Berührung auf dem Ring liegt. Der Ring hat rundherum 60 Sensorfelder, also etwa eines alle 6°. Zwei Finger, die dicht nebeneinanderliegen, erkennt er meist noch als zwei. Grob erkennt er auch, wie breit eine Berührung ist und wie fest sie aufliegt.</td>
+          </tr>
+          <tr>
+            <td><strong>Drücken</strong></td>
+            <td>Gedrückt oder nicht gedrückt, und wann sich das ändert. Wie fest gedrückt wird, misst der Regler heute nicht.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Was der Regler fühlbar macht</h2>
+      <p>Der Motor gibt dem Drehen einen Charakter. Diese Verhaltensweisen stehen zur Wahl:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Verhalten</th>
+            <th>Wie es sich anfühlt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Frei drehen</strong></td>
+            <td>Der Regler dreht ohne Widerstand.</td>
+          </tr>
+          <tr>
+            <td><strong>Rastungen</strong></td>
+            <td>Der Regler springt spürbar von Rastung zu Rastung, endlos. Wie viele Rastungen auf eine Umdrehung kommen, ist frei wählbar, zum Beispiel 4 grobe oder 44 feine. Die Stärke ist einstellbar. Ab einer gewissen Stärke werden die Rastungen nicht mehr kräftiger, nur härter.</td>
+          </tr>
+          <tr>
+            <td><strong>Anschläge</strong></td>
+            <td>Gedreht wird nur in einem Bereich, an den Enden drückt der Motor zurück. Dazwischen kann der Regler frei laufen oder eine feste Zahl von Stufen haben, etwa fünf Stufen von ganz links bis ganz rechts. Der Bereich darf auch größer als eine Umdrehung sein.</td>
+          </tr>
+          <tr>
+            <td><strong>Zur Mitte ziehen</strong></td>
+            <td>Der Regler zieht immer zu einem Punkt zurück wie eine Feder. Lässt man los, kehrt er dorthin zurück.</td>
+          </tr>
+          <tr>
+            <td><strong>Selbst hinfahren</strong></td>
+            <td>Der Regler dreht sich von allein an eine bestimmte Stelle, etwa zurück auf den Anfang.</td>
+          </tr>
+          <tr>
+            <td><strong>Impuls</strong></td>
+            <td>Ein kurzes Zucken von etwa 10 Millisekunden, spürbar wie ein Klick. Danach verhält sich der Regler wieder wie vorher. Gut als Bestätigung.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Das Verhalten kann sich jederzeit ändern, auch mitten in der Bedienung. Ein Regler kann zum Beispiel erst fünf Stufen haben und nach einem Druck auf den Regler frei drehen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Belegung je nach Griff</h2>
+      <p>Das Besondere am MultiKnob: Für jede Fingerzahl lässt sich ein eigenes Verhalten festlegen, insgesamt sieben (0, 1, 2, 3, 4, 5 und mehr als 5 Finger). Sobald sich die Zahl der Finger ändert, wechselt der Regler sofort. Ein Beispiel aus einem ganz anderen Zusammenhang, einem Musikspieler:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Griff</th>
+            <th>Verhalten</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zwei Finger</strong></td>
+            <td>Lautstärke: frei drehen zwischen zwei Anschlägen</td>
+          </tr>
+          <tr>
+            <td><strong>Drei Finger</strong></td>
+            <td>Titel wechseln: grobe Rastungen, ein Klick pro Titel</td>
+          </tr>
+          <tr>
+            <td><strong>Ganze Hand</strong></td>
+            <td>Spulen: zieht zur Mitte zurück, je weiter man dreht, desto schneller</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sie müssen nicht alle Griffe nutzen. Jeder zusätzliche Griff ist etwas, das die Menschen am Pult erst herausfinden müssen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Was Sie bei der Gestaltung beachten müssen</h2>
+      <ul>
+        <li><strong>Man sieht dem Regler nichts an.</strong> Er hat weder Licht noch Anzeige. Was er gerade kann und wie man ihn greift, muss Ihre Gestaltung zeigen, auf den Screens, am Tablet oder mit einer Rückmeldung am Regler.</li>
+        <li><strong>Finger kommen nacheinander.</strong> Beim Zugreifen landen die Finger selten gleichzeitig. Der Regler zählt dann kurz 1, dann 2, dann 3, und das Verhalten wechselt jedes Mal mit. Dasselbe passiert beim Umgreifen und Loslassen.</li>
+        <li><strong>Jede Berührung zählt.</strong> Ein aufgelegter Daumen oder der Handballen erhöht die Fingerzahl. Griffe, die man versehentlich macht, sind keine guten Griffe.</li>
+        <li><strong>Der Ring dreht sich mit.</strong> Die Sensoren sitzen am Regler selbst und drehen sich beim Drehen mit. Wo ein Finger liegt, misst der Regler deshalb vom Regler aus gesehen, nicht vom Pult aus.</li>
+        <li><strong>Der Motor ist nicht stärker als die Hand.</strong> Anschläge und Rastungen sind spürbar, aber nicht starr. Wer kräftig dreht, kommt darüber hinweg. Hält jemand den Regler fest, während er selbst irgendwohin fährt, drückt der Motor gegen die Hand.</li>
+        <li><strong>Drücken kennt nur zwei Zustände.</strong> Ein fester oder leichter Druck lässt sich nicht unterscheiden. Lang oder kurz drücken lässt sich unterscheiden.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Licht: eine mögliche Erweiterung</h2>
+      <p>Heute hat der MultiKnob kein Licht. Das Mox Lab hat eine neue Version entworfen, die noch nicht gebaut ist. Sie hätte einen Ring aus farbigen LEDs am Rand unter dem Regler, die sich einzeln ansteuern lassen, und statt der Taste einen Sensor, der misst, wie fest gedrückt wird.</p>
+      <p>Wie der Regler zurückmeldet, was er tut, gestalten Sie mit (siehe <a href="{{ site.baseurl }}/sd-2026/">Projektaufgabe</a>). Sie dürfen mit diesem LED-Ring planen, ihn verändern oder eine ganz andere Rückmeldung vorschlagen. Begründen Sie, warum sie zu Ihrem Konzept passt. Was Sie vorschlagen, muss sich bauen lassen und neben dem Tablet im Pult Platz haben.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content has-seperator">
+      <h2>Ihr Auftrag für den Workshop am 04.12.</h2>
+      <p>Die genauen Maße des Reglers gibt es nicht auf Papier. Im Workshop haben Sie den MultiKnob in der Hand. Ermitteln Sie in Ihrem Team, was Sie für Ihre Szenen brauchen, und probieren Sie aus, wie er sich anfühlt.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">Aufgabe</th>
+            <th style="width: 50%;">Was Sie herausfinden</th>
+            <th style="width: 30%;">Was Sie festhalten</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Messen</strong></td>
+            <td>Durchmesser des Reglers, an der Stelle, wo man ihn greift. Höhe des Reglers über dem Gehäuse. Wo der Sensorring sitzt und wie breit er ist. Wie weit sich der Regler nach unten drücken lässt. Wie viel Platz das Gehäuse im Pult braucht.</td>
+            <td>Maße, Fotos von oben und von der Seite mit einem Maßstab im Bild</td>
+          </tr>
+          <tr>
+            <td><strong>Greifen</strong></td>
+            <td>Wie greift man den Regler mit einem, zwei, drei Fingern, wie mit der ganzen Hand? Welche Griffe sind bequem, welche verkrampft? Was zählt der Regler beim Zugreifen, beim Umgreifen und beim Loslassen? Welche Griffe passieren aus Versehen?</td>
+            <td>Fotos der Griffe, Beobachtungen</td>
+          </tr>
+          <tr>
+            <td><strong>Fühlen</strong></td>
+            <td>Wenige und viele Rastungen, schwache und starke. Anschläge: Wie deutlich sind sie, kommt man darüber hinweg? Zur Mitte ziehen, selbst hinfahren, der Impuls.</td>
+            <td>Notizen: Was eignet sich wofür, was fühlt sich seltsam an?</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sammeln Sie Ihre Ergebnisse formlos auf dem <a href="https://www.figma.com/board/RCRoayyFy36ojk94CRlPur/Screendesign-2026-%E2%80%93-MultiKnob-Workshop?node-id=0-1&t=ZKqbfZuIW2oLOFvp-1" target="_blank">FigJam-Board zum MultiKnob</a>: Fotos, Maße, Skizzen, Notizen. So sehen alle Teams, was die anderen herausgefunden haben. Die Maße übernehmen Sie danach in die MultiKnob-Komponente der Figma-Vorlage, damit Griff und Rückmeldung in Ihren Szenen im richtigen Größenverhältnis zum Tablet stehen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content">
+      <h2>Für Neugierige: die Technik</h2>
+      <div class="is-small">
+        <p>Im Regler arbeiten ein Mikrocontroller (ESP32), ein bürstenloser Motor mit Magnetsensor für den Drehwinkel und ein biegsamer kapazitiver Sensor (Bela Trill Flex) als Ring. Die Taste sitzt unter dem Motor. Am Rechner hängt der Regler per USB und lässt sich von einer Webseite aus steuern. Mehr zur Entstehung steht im Artikel <a href="https://dl.acm.org/doi/fullHtml/10.1145/3543758.3547561" target="_blank">MultiKnob</a> (ACM).</p>
+      </div>
+    </div>
+  </div>
+</section>
