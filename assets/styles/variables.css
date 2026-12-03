@@ -91,6 +91,9 @@
   --border-width-m: 2px;
   --border-width-l: 5px;
 
+  /* border radius */
+  --border-radius-s: 4px;
+
   /* shadows */
   --shadow-card: 0 2px 3px rgb(10 10 10 / 10%), 0 0 0 1px rgb(10 10 10 / 10%);
   --shadow-dropdown: 0 4px 7px rgb(10 10 10 / 10%);
